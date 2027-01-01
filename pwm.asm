@@ -219,7 +219,7 @@ no_disable_nmi:
     ; Block any interrupts other than the timer interrupt, so that we can
     ; skip register save/restore.
     in      al, PIC_IMR
-    mov     old_imr, al
+    mov     es:old_imr, al
     mov     al, 0feh
     out     PIC_IMR, al
 
