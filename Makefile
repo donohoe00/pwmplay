@@ -16,7 +16,7 @@ pwmplay.exe: main.o pwm.o nmi.o
 .PHONY: install
 install: pwmplay.exe
 	sudo mount -o loop,uid=${USER} Disk01.img ${HOME}/dos
-	cp mushroom.ovl $< ${HOME}/dos
+	cp $< ${HOME}/dos
 	sync
 	sudo umount ${HOME}/dos
 
