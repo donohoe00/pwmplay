@@ -21,4 +21,4 @@ install: pwmplay.exe
 	sudo umount ${HOME}/dos
 
 clean:
-	rm -f main.o pwm.o pwmplay.exe
+	rm -f main.o pwm.o nmi.o pwmplay.exe
