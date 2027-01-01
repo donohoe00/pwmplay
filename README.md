@@ -1,5 +1,8 @@
 # pwmplay
-Utility for playing audio samples on the PC Speaker under DOS, using PWM (Pulse Width Modulation). Example Usage:
+Utility for playing audio samples on the PC Speaker under DOS, using PWM (Pulse Width Modulation)
+
+Based on UberPWM (https://github.com/jinshin/UberPWM) which in turn was based on the MUSHROOM.COM PC speaker demo.
+### Example Usage
 ```shell
 pwmplay newmush.bin
 ```
