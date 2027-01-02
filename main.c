@@ -15,9 +15,13 @@
 extern uint16_t pwm_play(uint16_t *chunk_list,
 uint16_t chunk_array_words, uint16_t disable_nmi);
 
-// Limit is imposed by the size of the 16 bit register which counts
-// interrupts (there are two samples per interrupt).
-#define MAX_CHUNK_SIZE  (32*1024-1)
+// Chunks must be less than 32K since a 16 bit register counts interrupts
+// (and there are two samples per interrupt).  Chunk size must be further
+// reduced by the size of the structure the allocator uses per allocation
+// for its tracking structure.  Otherwise, the allocator will waste memory
+// since it will only allocate a single 32K from each 64K segment, and
+// waste the rest.
+#define MAX_CHUNK_SIZE  (32*1024-32)
 
 // Larger samples need to be split into chunks <= MAX_CHUNK_SIZE
 #define MAX_CHUNKS  20      // Up to ~640K
